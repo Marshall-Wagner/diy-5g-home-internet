@@ -19,7 +19,6 @@ checked then.
   - [Compared with Starlink](#compared-with-starlink)
 - [What you need](#what-you-need)
   - [Wi-Fi](#wi-fi)
-  - [Ethernet switch](#ethernet-switch)
 - [Cooling (optional)](#cooling-optional)
 - [Router firmware](#router-firmware)
   - [Using OPNsense or pfSense as a firewall](#using-opnsense-or-pfsense-as-a-firewall)
@@ -30,11 +29,14 @@ checked then.
 - [Speeds I've seen](#speeds-ive-seen)
 - [Static IP, CGNAT and gaming](#static-ip-cgnat-and-gaming)
 - [Remote access with WireGuard](#remote-access-with-wireguard)
-- [DNS and ad blocking](#dns-and-ad-blocking)
 - [Power outages](#power-outages)
 - [Troubleshooting](#troubleshooting)
   - [Quectel's Windows tools](#quectels-windows-tools)
 - [License](#license)
+
+Tips that aren't specific to 5G, like Wi-Fi routers to avoid, Ethernet
+switches and VLANs, and DNS ad blocking, are on a separate page,
+[Home network tips](home-network.md).
 
 ## Why I built my own
 
@@ -357,88 +359,14 @@ own weatherproof cover for the connectors.
 A PC router usually has no Wi-Fi of its own. You don't need to buy separate
 Wi-Fi equipment, because most consumer routers can run as a Wi-Fi access point
 behind your main router. I use my old GL.iNet router this way, and ASUS
-routers work well as access points too.
-
-I don't recommend TP-Link routers, especially its Wi-Fi 6 (AX) models.
-TP-Link sold many of them in several hardware versions (V1, V2 and so on),
-each with its own firmware, and in my experience it stopped updating the
-older versions quickly. When you buy one, you usually can't tell which
-version you'll get, either.
+routers work well as access points too. For which routers I'd avoid, and
+for adding an Ethernet switch, see [Home network tips](home-network.md).
 
 An access point gets its IP address from your main router, so it can be
 hard to find later when you want to log in to its settings. For ASUS
 routers, ASUS's Device Discovery app finds them on your network for you.
 For any brand, you can also look the address up in the main router's list
 of DHCP leases.
-
-### Ethernet switch
-
-Most routers have only a few fast Ethernet ports. The GL.iNet Flint 2
-(GL-MT6000) has two 2.5 Gb ports, one of them the WAN port by default, plus
-four 1 Gb ports. While I used it as my router, I connected a 2.5 Gb switch
-with 10 Gb SFP+ ports to it to get more fast ports. SFP+ ports take a small
-fiber or copper module, for example for a PC with a 10 Gb network card.
-
-This is less of a problem on GL.iNet's newer Wi-Fi 7 routers. The Flint 3
-(GL-BE9300) and Flint 3e (GL-BE6500) each have five 2.5 Gb ports: one WAN,
-one that can be WAN or LAN, and three LAN. You can still add a switch if
-you need more 2.5 Gb ports.
-
-I recommend 2.5 Gb Ethernet for everything wired. Many PC motherboards
-from about 2020 on already have a 2.5 Gb port. The MSI MAG B550 Tomahawk,
-for example, has one with a Realtek RTL8125B network chip. Most AM5
-boards, and Intel boards for 12th-gen and newer CPUs, have one too. Many
-budget boards still only have 1 Gb, though, like MSI's PRO A620M-E and
-most H610 boards, so check the specs before you buy. Your 5G internet is
-slower than 1 Gb anyway, so 2.5 Gb won't make the internet faster, but it
-does speed up transfers inside your home, like between PCs or to a network
-drive.
-
-Many newer motherboards use Realtek network chips, and in my experience
-their Windows drivers are less trouble. On my ASRock X570 Taichi (AM4),
-which has an Intel I211AT network chip, I had strange problems with
-Intel's network drivers in Windows. Installing newer Realtek drivers on
-boards with Realtek chips was much easier and never crashed the computer.
-
-**Get a managed switch, and wait for a sale.** On AliExpress, unmanaged
-2.5 Gb switches with the same ports are only about $5-10 cheaper than
-managed ones. A small managed one is often marked down to about $44, and
-the coupons during AliExpress sale events bring it to about $35-40.
-
-One brand to look at is Horaco. ServeTheHome reviewed its 8-port 2.5 Gb
-switch with a 10 Gb SFP+ port in 2023 and found it cheap, silent and low
-power, at about 1.6 W idle. That review was of the unmanaged version, but
-the managed one is built on the same Realtek chips. In 2023 ServeTheHome
-paid about $95 for the unmanaged one, and the managed one cost about the
-same, around $85 on sale. Prices have come down a lot since then. The
-managed version supports 802.1Q VLANs, QoS (traffic priority), spanning
-tree (STP/RSTP, which stops network loops), IGMP snooping and link
-aggregation. It doesn't get firmware updates as regularly as an ASUS or
-GL.iNet router or a Quectel modem, but its settings and features are
-already good enough for a home network.
-
-A managed switch lets you split your network into VLANs, which are separate
-virtual networks on the same switch. For example, you can put the access
-point for your guest Wi-Fi on its own VLAN, so guests can't reach the rest
-of your network. You can do the same for smart TVs and other smart home
-devices, so if one of them is hacked, it can't reach your computers. Your
-router has to support VLANs too. OpenWrt-based firmware like X-WRT does.
-
-The main security difference between these switches and a router like a
-GL.iNet or ASUS is firmware updates. The switches rarely get them, so a
-security problem found later may never be fixed. For example, one Sodola
-model got a security advisory (CVE-2026-27751) in 2026 because its
-admin/admin login never asks to be changed. Set your own password when you
-first log in, and only open the settings page from your own network.
-
-When you're away from home, connect to your WireGuard VPN first (see
-[Remote access with WireGuard](#remote-access-with-wireguard)) instead of
-opening the switch to the internet. WireGuard encrypts everything between
-your phone or laptop and your WireGuard server, so the trip across the
-internet is protected. From the WireGuard server to the switch, it's
-ordinary traffic on your home network. Be careful changing VLAN settings
-over the VPN, because a mistake can cut off your own connection until you
-get home.
 
 ## Cooling (optional)
 
@@ -551,6 +479,19 @@ Windows computer and use Quectel's own software (see
   run on a GL.iNet router or an ARM board like a Raspberry Pi. It doesn't
   have to be a desktop, though. OPNsense's minimum is a 1 GHz dual-core CPU
   with 3 GB of RAM, so a small, low-power x86 mini PC is enough.
+
+  They also work best with Intel network cards. FreeBSD's drivers for
+  Realtek and some other network chips are weaker. OPNsense needs a
+  separate plugin (os-realtek-re) for many Realtek cards, and users still
+  reported dropped links with them in 2026. In the YouTube videos I
+  watched, ServeTheHome and Lawrence Systems kept recommending Intel
+  network cards for these systems. If your PC only has Realtek or other
+  network ports, you can run OPNsense or pfSense as a virtual machine in
+  Proxmox VE instead. Proxmox handles the real network card with its Linux
+  drivers and gives the virtual machine a virtual one. It can show the VM an
+  emulated Intel card (E1000), but that one is limited to 1 Gb, so Proxmox's
+  VirtIO card is usually the better choice. OPNsense and pfSense both
+  support it.
 
   Between the two, I chose OPNsense. pfSense CE wouldn't let me download it
   without creating an account on Netgate's online store and checking out a
@@ -933,42 +874,13 @@ the devices on my home network, but while it was on, I couldn't reach
 anything on the internet. That was probably a problem with how I had it
 set up.
 
-## DNS and ad blocking
-
-GL.iNet's firmware includes two DNS tools, Unbound and AdGuard Home. I
-recommend AdGuard Home. It blocks ads and trackers for every device on your
-network, and you can add a lot of blocklists to it. For the DNS servers it
-forwards to, pick one of the encrypted options, such as NextDNS, Cloudflare
-or Control D, so your DNS lookups aren't sent across the internet in plain
-text.
-
-If you have a separate Linux computer that's always on, you can run
-AdGuard Home on it instead, and set the GL.iNet router's Unbound option to
-forward DNS queries to it. In my experience that's much quicker and better
-than dnsmasq, the DNS server OpenWrt uses by default. Every device on your
-network then depends on that computer for DNS, and if it's off, websites
-stop loading, so keep it running. It doesn't need to be powerful. A small
-64-bit ARM board like a Raspberry Pi or Orange Pi is enough for a home's
-DNS, and it uses little power, which also helps on a UPS (see
-[Power outages](#power-outages)). For the same reason, the GL.iNet router
-can run AdGuard Home itself just fine, since it has a similar ARM
-processor.
-
-Use Linux on that computer. AdGuard Home also has a Windows version, but
-in my experience it had a lot of strange issues. It also needs a board that
-runs a full operating system. Microcontroller boards, like most STM32 or
-ESP32 boards, can't run AdGuard Home at all.
-
-If a website or app stops working after you add a blocklist, look for a
-blocked domain in AdGuard Home's query log and allow it.
-
 ## Power outages
 
 A UPS (uninterruptible power supply, a battery backup) keeps your internet
 running during a power outage. Plug the router and everything your internet
 depends on into it: the router (the modem gets its power from the router
 over USB), the Wi-Fi access point, and the computer running AdGuard Home if
-you use one. That gives you about 15-60 minutes of internet, depending on
+you use one (see [Home network tips](home-network.md#dns-and-ad-blocking)). That gives you about 15-60 minutes of internet, depending on
 the size of the UPS and how much power your equipment uses. A PC router
 uses more power than a small router like a GL.iNet.
 
