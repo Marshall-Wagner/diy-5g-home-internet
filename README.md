@@ -397,8 +397,7 @@ boards with Realtek chips was much easier and never crashed the computer.
 **Get a managed switch, and wait for a sale.** On AliExpress, unmanaged
 2.5 Gb switches with the same ports are only about $5-10 cheaper than
 managed ones. A small managed one is often marked down to about $44, and
-the coupons during AliExpress sale events bring it to about $35-40. Ones
-with more ports cost more.
+the coupons during AliExpress sale events bring it to about $35-40.
 
 One brand to look at is Horaco. ServeTheHome reviewed its 8-port 2.5 Gb
 switch with a 10 Gb SFP+ port in 2023 and found it cheap, silent and low
@@ -421,10 +420,10 @@ router has to support VLANs too. OpenWrt-based firmware like X-WRT does.
 
 The main security difference between these switches and a router like a
 GL.iNet or ASUS is firmware updates. The switches rarely get them, so a
-security problem found later may never be fixed. For example, one Sodola model got a security
-advisory (CVE-2026-27751) in 2026 because its admin/admin login never asks
-to be changed. Set your own password when you first log in, and only open
-the settings page from your own network.
+security problem found later may never be fixed. For example, one Sodola
+model got a security advisory (CVE-2026-27751) in 2026 because its
+admin/admin login never asks to be changed. Set your own password when you
+first log in, and only open the settings page from your own network.
 
 When you're away from home, connect to your WireGuard VPN first (see
 [Remote access with WireGuard](#remote-access-with-wireguard)) instead of
@@ -840,7 +839,7 @@ cable's, and fine for gaming. Starlink's latency is OK for gaming too.
 
 ## Static IP, CGNAT and gaming
 
-Many 5G plans use carrier-grade NAT (CGNAT): customers share public
+Many 5G plans use carrier-grade NAT (CGNAT). Customers share public
 addresses, and your router only gets a private one. That is fine for browsing
 and streaming, but nothing on the internet can start a connection to you.
 
@@ -913,18 +912,20 @@ they join the same ZeroTier network. ZeroTier connects them directly when it
 can. When it can't, for example behind CGNAT, it sends the traffic through
 its own relay servers instead, which still works but is slower and adds
 latency. GL.iNet's firmware has ZeroTier built in, under APPLICATIONS >
-ZeroTier, along with Tailscale, a similar service built on WireGuard.
-GL.iNet recommends not running either one together with its own WireGuard
-or OpenVPN client. ZeroTier only gives you and your own devices a way in.
-It doesn't make servers or peer-to-peer games reachable from the internet,
-so it doesn't replace a static IP for those.
+ZeroTier. It also has Tailscale, a similar service built on WireGuard, as
+a separate app under APPLICATIONS > Tailscale. GL.iNet recommends not
+running either one together with its own WireGuard or OpenVPN client.
+ZeroTier only gives you and your own devices a way in. It doesn't make
+servers or peer-to-peer games reachable from the internet, so it doesn't
+replace a static IP for those.
 
 For the most security and privacy, I still recommend a static IP and your
 own WireGuard server. With ZeroTier or Tailscale, your traffic stays
 encrypted, but you depend on the company's servers to find your devices
-and, behind CGNAT, to carry the traffic. I tried ZeroTier once. It reached the devices on my home
-network, but while it was on, I couldn't reach anything on the internet.
-That was probably a problem with how I had it set up.
+and, behind CGNAT, to carry the traffic. I tried ZeroTier once. It reached
+the devices on my home network, but while it was on, I couldn't reach
+anything on the internet. That was probably a problem with how I had it
+set up.
 
 ## DNS and ad blocking
 
