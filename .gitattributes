@@ -1,0 +1,5 @@
+# Store and check out every text file with Linux (LF) line endings.
+* text=auto eol=lf
+# Images are binary: never convert or diff them as text.
+*.png binary
+*.jpg binary
