@@ -359,6 +359,12 @@ Wi-Fi equipment, because most consumer routers can run as a Wi-Fi access point
 behind your main router. I use my old GL.iNet router this way, and ASUS
 routers work well as access points too.
 
+I don't recommend TP-Link routers, especially its Wi-Fi 6 (AX) models.
+TP-Link sold many of them in several hardware versions (V1, V2 and so on),
+each with its own firmware, and in my experience it stopped updating the
+older versions quickly. When you buy one, you usually can't tell which
+version you'll get, either.
+
 An access point gets its IP address from your main router, so it can be
 hard to find later when you want to log in to its settings. For ASUS
 routers, ASUS's Device Discovery app finds them on your network for you.
