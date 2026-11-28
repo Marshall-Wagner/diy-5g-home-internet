@@ -765,7 +765,10 @@ confirm with T-Mobile before you sign up.
    $3 a month. When you call, you first reach T-Mobile's general customer
    service for 5G home internet. Tell them you want to buy the static IP
    add-on. Because it's a paid add-on, it goes through sales, which is
-   closed on Saturday and Sunday, so call on a weekday.
+   closed on Saturday and Sunday, so call on a weekday. The static IP is
+   IPv4 only. When you switch to it from the shared address, you lose IPv6,
+   and T-Mobile doesn't sell a static IPv6 address. Nearly everything still
+   works over IPv4.
 5. **Choose the nearest data center.** You'll then be forwarded to a level 2
    technician, who sets up the static IP and asks which data center it
    should be in. Level 2 technicians mostly work with business internet
@@ -845,7 +848,9 @@ That breaks two things:
 
 - **Hosting anything at home**, like a VPN or web server. That needs a public
   address on your router: a static IP, or a changing public address kept up
-  to date with DDNS. Behind CGNAT you have neither.
+  to date with DDNS. Behind CGNAT you have neither. If you only need to
+  reach your own devices from outside, ZeroTier works without a public
+  address (see [Remote access with WireGuard](#remote-access-with-wireguard)).
 - **Peer-to-peer games**, which connect players directly to each other, such
   as Nintendo Switch games, GTA V Online, and Forza Horizon 4 and newer Forza
   games. Behind CGNAT or a second layer of NAT they often fail to join or
@@ -900,6 +905,26 @@ Never make router or modem changes that take the WAN down while you are
 connected over this VPN. The VPN goes down with the WAN, and you lose access
 until you get home. Do those changes from your home network or the router's
 console.
+
+**Without a static IP.** A WireGuard server needs a public address, so it
+won't work behind CGNAT. ZeroTier works without one. You install it on
+your phone or laptop and on a device at home (or the GL.iNet router), and
+they join the same ZeroTier network. ZeroTier connects them directly when it
+can. When it can't, for example behind CGNAT, it sends the traffic through
+its own relay servers instead, which still works but is slower and adds
+latency. GL.iNet's firmware has ZeroTier built in, under APPLICATIONS >
+ZeroTier, along with Tailscale, a similar service built on WireGuard.
+GL.iNet recommends not running either one together with its own WireGuard
+or OpenVPN client. ZeroTier only gives you and your own devices a way in.
+It doesn't make servers or peer-to-peer games reachable from the internet,
+so it doesn't replace a static IP for those.
+
+For the most security and privacy, I still recommend a static IP and your
+own WireGuard server. With ZeroTier or Tailscale, your traffic stays
+encrypted, but you depend on the company's servers to find your devices
+and, behind CGNAT, to carry the traffic. I tried ZeroTier once. It reached the devices on my home
+network, but while it was on, I couldn't reach anything on the internet.
+That was probably a problem with how I had it set up.
 
 ## DNS and ad blocking
 
