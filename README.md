@@ -21,6 +21,7 @@ checked then.
   - [Wi-Fi](#wi-fi)
 - [Cooling (optional)](#cooling-optional)
 - [Router firmware](#router-firmware)
+  - [Using OPNsense or pfSense as a firewall](#using-opnsense-or-pfsense-as-a-firewall)
 - [QMI or ECM mode](#qmi-or-ecm-mode)
 - [Choosing a carrier](#choosing-a-carrier)
   - [T-Mobile's 5G bands](#t-mobiles-5g-bands)
@@ -458,14 +459,66 @@ Windows computer and use Quectel's own software (see
 - **Stock OpenWrt** doesn't include modem drivers in its standard image. You
   can install them as packages, but that needs a working internet connection
   first, so it's harder for a first build.
-- **OPNsense** is a popular router OS, and many people on YouTube recommend
-  it, but it won't work directly with a 5G modem like this one. It's based
-  on FreeBSD, not Linux. When I tried it with my modem, it recognized the
-  USB device, but it only has drivers for older, 4G LTE-era USB modems, not
-  newer 5G modems like the RM520N (it has no QMI driver). I didn't try ECM
-  mode with it, because I wanted the static IP on my own router. With the
-  modem in ECM mode or behind a separate 5G router, you get double NAT and
-  no static IP on your own router.
+- **OPNsense** and **pfSense** are popular router and firewall systems,
+  and many people on YouTube recommend them, but they won't work directly
+  with a 5G modem like this one. Both are based on FreeBSD, not Linux. When
+  I tried OPNsense with my modem, it recognized the USB device, but it only
+  has drivers for older, 4G LTE-era USB modems, not newer 5G modems like
+  the RM520N (it has no QMI driver). pfSense uses the same FreeBSD drivers.
+  I didn't try ECM mode with OPNsense, because I wanted the static IP on my
+  own router. With the modem in ECM mode or behind a separate 5G router, you
+  get double NAT and no static IP on your own router.
+
+  Both also officially run only on 64-bit x86 (amd64) PCs, so they can't
+  run on a GL.iNet router or an ARM board like a Raspberry Pi. It doesn't
+  have to be a desktop, though. OPNsense's minimum is a 1 GHz dual-core CPU
+  with 3 GB of RAM, so a small, low-power x86 mini PC is enough.
+
+  Between the two, I chose OPNsense. pfSense CE wouldn't let me download it
+  without creating an account on Netgate's online store and checking out a
+  free order, which didn't feel right for free, open-source software,
+  especially for privacy. OPNsense downloads directly from its website. OPNsense also
+  supported Intel's i226 network chip, which many small firewall mini PCs
+  use for their 2.5 Gb ports, before pfSense CE did. pfSense CE only got
+  full support for it in version 2.7 in 2023, and both support it now. To
+  use either one as your firewall anyway, see
+  [Using OPNsense or pfSense as a firewall](#using-opnsense-or-pfsense-as-a-firewall).
+
+### Using OPNsense or pfSense as a firewall
+
+If you really want OPNsense or pfSense, put it behind the router that runs
+the modem. The GL.iNet or X-WRT router keeps the modem in QMI mode and holds
+the static IP, and the OPNsense or pfSense computer becomes the firewall and
+main router for the rest of your network. The order is the 5G modem, then
+the GL.iNet or X-WRT router, then OPNsense or pfSense, then everything else.
+
+1. Connect the WAN port of the OPNsense or pfSense computer to a LAN port on
+   the GL.iNet or X-WRT router. Don't connect any other devices to that
+   router or its Wi-Fi, or they'll bypass your firewall.
+2. On the front router, give the firewall's WAN port a fixed address with a
+   DHCP reservation (also called a static lease).
+3. Make that address the DMZ host on the front router, so it sends all
+   incoming traffic to the firewall:
+   - **GL.iNet:** turn on Enable DMZ under NETWORK > Port Forwarding
+     (SECURITY > Port Forwarding on firmware 4.9 and newer, or
+     NETWORK > Firewall on 4.5 and older), then choose the firewall's
+     address.
+   - **X-WRT and other OpenWrt firmware:** there's no DMZ switch, but a
+     port forward does the same thing. In the standard OpenWrt menus, go to
+     Network > Firewall > Port Forwards and add a rule with protocol Any,
+     from the wan zone to the lan zone, with the firewall's address as the
+     internal IP and no external port. Keep it as the last rule.
+4. Set up port forwards and UPnP on OPNsense or pfSense, not on the front
+   router.
+
+This still gives you two layers of NAT. Because the front router sends
+everything to the firewall, port forwards and UPnP on the firewall should
+still work for servers and games behind it, though some consoles may
+report a double NAT. The front router still faces the internet directly, so
+keep its firmware updated, and don't open its web interface or SSH to the
+WAN. You'll also be running two routers, and the OPNsense or pfSense PC
+uses more power, which matters on a UPS (see
+[Power outages](#power-outages)).
 
 ## QMI or ECM mode
 
