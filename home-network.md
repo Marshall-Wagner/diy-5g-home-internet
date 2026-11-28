@@ -10,6 +10,7 @@ They work with any internet connection.
 - [Ethernet switch](#ethernet-switch)
   - [2.5 Gb Ethernet](#25-gb-ethernet)
   - [Managed switches](#managed-switches)
+  - [SFP+ and DAC cables](#sfp-and-dac-cables)
 - [DNS and ad blocking](#dns-and-ad-blocking)
 - [Router monitoring dashboard](#router-monitoring-dashboard)
 - [License](#license)
@@ -28,24 +29,8 @@ Most routers have only a few fast Ethernet ports. The GL.iNet Flint 2
 (GL-MT6000) has two 2.5 Gb ports, one of them the WAN port by default, plus
 four 1 Gb ports. While I used it as my router, I connected a 2.5 Gb switch
 with 10 Gb SFP+ ports to it to get more fast ports. SFP+ ports take a small
-fiber or copper module, for example for a PC with a 10 Gb network card.
-
-If the 10 Gb device is close to the switch and has an SFP+ port too, like
-a PC with an Intel X520 card, use a passive DAC (direct attach copper)
-cable. It's a short cable with an SFP+ plug built into each end. It costs
-less than an RJ45 module for the switch, which is about $30, and it uses
-far less power, about 0.1 W instead of about 2.5-3 W. That means a lot
-less heat, which matters on these small fanless switches. ServeTheHome
-measured the Horaco switch below going from about 1.6 W idle to 3.3 W with
-one RJ45 module plugged in. Fiber modules also run much cooler than RJ45
-ones. A DAC cable has slightly lower latency as well, but only by about 2
-microseconds, which you won't notice. Passive DAC cables only come in short
-lengths, usually 5-7 m at most, so for longer runs use fiber or an RJ45
-module. I haven't tried fiber myself, since I don't know how to terminate
-fiber cable (put the connectors on). You usually don't have to, though,
-because fiber patch cables come ready-made with the connectors on, in many
-lengths. ServeTheHome found the Horaco's SFP+ port worked with generic DAC
-cables and fiber modules.
+fiber or copper module, for example for a PC with a 10 Gb network card
+(see [SFP+ and DAC cables](#sfp-and-dac-cables)).
 
 This is less of a problem on GL.iNet's newer Wi-Fi 7 routers. The Flint 3
 (GL-BE9300) and Flint 3e (GL-BE6500) each have five 2.5 Gb ports: one WAN,
@@ -120,13 +105,32 @@ admin/admin login never asks to be changed. Set your own password when you
 first log in, and only open the settings page from your own network.
 
 When you're away from home, connect to your WireGuard VPN first (see
-[Remote access with WireGuard](README.md#remote-access-with-wireguard) in
-the main guide) instead of opening the switch to the internet. WireGuard
+[Remote access](README.md#remote-access) in the main guide) instead of
+opening the switch to the internet. WireGuard
 encrypts everything between your phone or laptop and your WireGuard
 server, so the trip across the internet is protected. From the WireGuard
 server to the switch, it's ordinary traffic on your home network. Be
 careful changing VLAN settings over the VPN, because a mistake can cut off
 your own connection until you get home.
+
+### SFP+ and DAC cables
+
+If the 10 Gb device is close to the switch and has an SFP+ port too, like
+a PC with an Intel X520 card, use a passive DAC (direct attach copper)
+cable. It's a short cable with an SFP+ plug built into each end. It costs
+less than an RJ45 module for the switch, which is about $30, and it uses
+far less power, about 0.1 W instead of about 2.5-3 W. That means a lot
+less heat, which matters on these small fanless switches. ServeTheHome
+measured the Horaco switch above going from about 1.6 W idle to 3.3 W with
+one RJ45 module plugged in. Fiber modules also run much cooler than RJ45
+ones. A DAC cable has slightly lower latency as well, but only by about 2
+microseconds, which you won't notice. Passive DAC cables only come in short
+lengths, usually 5-7 m at most, so for longer runs use fiber or an RJ45
+module. I haven't tried fiber myself, since I don't know how to terminate
+fiber cable (put the connectors on). You usually don't have to, though,
+because fiber patch cables come ready-made with the connectors on, in many
+lengths. ServeTheHome found the Horaco's SFP+ port worked with generic DAC
+cables and fiber modules.
 
 ## DNS and ad blocking
 

@@ -17,21 +17,25 @@ checked then.
 - [Why I built my own](#why-i-built-my-own)
   - [Before 5G](#before-5g)
   - [Compared with Starlink](#compared-with-starlink)
-- [What you need](#what-you-need)
-  - [Wi-Fi](#wi-fi)
-- [Cooling (optional)](#cooling-optional)
-- [Router firmware](#router-firmware)
-  - [Using OPNsense or pfSense as a firewall](#using-opnsense-or-pfsense-as-a-firewall)
-- [QMI or ECM mode](#qmi-or-ecm-mode)
 - [Choosing a carrier](#choosing-a-carrier)
   - [T-Mobile's 5G bands](#t-mobiles-5g-bands)
+- [What you need](#what-you-need)
+  - [The modem: RM520N-GLAA, not GLAP](#the-modem-rm520n-glaa-not-glap)
+  - [The USB enclosure](#the-usb-enclosure)
+  - [Cooling (optional)](#cooling-optional)
+  - [The antenna](#the-antenna)
+  - [The router](#the-router)
+  - [Wi-Fi](#wi-fi)
+- [Router firmware](#router-firmware)
+  - [OPNsense and pfSense](#opnsense-and-pfsense)
+- [QMI or ECM mode](#qmi-or-ecm-mode)
 - [T-Mobile business internet](#t-mobile-business-internet)
 - [Speeds I've seen](#speeds-ive-seen)
 - [Static IP, CGNAT and gaming](#static-ip-cgnat-and-gaming)
-- [Remote access with WireGuard](#remote-access-with-wireguard)
+- [Remote access](#remote-access)
 - [Power outages](#power-outages)
 - [Troubleshooting](#troubleshooting)
-  - [Quectel's Windows tools](#quectels-windows-tools)
+- [Quectel's Windows tools](#quectels-windows-tools)
 - [License](#license)
 
 Tips that aren't specific to 5G, like Wi-Fi routers to avoid, Ethernet
@@ -150,6 +154,101 @@ going down until it did.
 (600 MHz to 2.5 GHz) are much lower frequencies than Starlink's satellite
 signal (above 10 GHz), and rain barely affects them.
 
+## Choosing a carrier
+
+Coverage and speeds depend a lot on where you live, so treat this as one
+location's results and test where you are.
+
+To find out whether a carrier has any signal at your home before you sign
+up, try it on a phone first. Switch the phone to that carrier (with its SIM
+or eSIM) and check the signal with an app like Cellular-Z on Android, which
+shows which bands you get and how strong they are.
+
+A few years ago, Verizon and T-Mobile also offered free 7- or 15-day trials
+of their 5G home internet. I don't know if they still do, but it's worth
+asking, since a trial lets you test with the real equipment at home.
+
+**5G home internet is tied to one address.** When you sign up, the carrier
+asks for the street address where you'll use it. I've heard the loaned
+gateways have GPS, and that if you take one traveling, for example across
+the country in an RV, the carrier may cancel the service. It's meant for
+the address you signed up with.
+
+Your own modem doesn't change that. It has no GPS fix unless you connect a
+GPS antenna, but the carrier always sees which towers your modem connects
+to, so it still knows roughly where it is. If you want internet while
+traveling, look for a plan the carrier sells for that, such as a mobile or
+RV plan.
+
+**Use a home or business internet plan, not a phone plan.** Don't put the
+SIM card from a regular phone plan in the modem. Even "unlimited" phone
+plans only include a limited amount of hotspot (tethering) data, often
+50 GB a month or less. The carrier can tell the SIM is in a modem rather
+than a phone, for example from the device's IMEI. So in a 5G modem, a phone
+SIM either won't work at all, or everything you use counts against that
+hotspot allowance, which a household can use up in a few days.
+
+**On AT&T or Verizon, check the modem's IMEI first.** Both keep a whitelist
+of devices allowed on their network. Before you sign up, give them your
+modem's IMEI and ask them to check that it's compatible. The IMEI is printed
+on the modem's label, and the AT command `AT+GSN` also shows it. Quectel's
+5G modems should be on the whitelist at all the big carriers. When I gave a
+Verizon store the IMEI of my RM520N, they said it was compatible. I haven't
+checked with AT&T.
+
+**Buy from the carrier itself, not a third-party reseller.** We once had
+4G LTE home internet through a third-party company. It was sold as
+unlimited, but it had a hidden 200-250 GB monthly limit, and the reseller
+couldn't do anything when AT&T cut us off (see [Before 5G](#before-5g)).
+Today the carriers sell 5G home internet themselves, so there's no reason to
+go through a middle man.
+
+My results:
+
+- **T-Mobile** gave me the fastest speeds for the lowest price, which is why
+  the rest of this guide is about T-Mobile.
+- **AT&T** limits its 5G home internet to 100 Mbps or less, and it says so in
+  its own paperwork. I didn't try it, for that reason and because of the
+  cutoffs described in [Before 5G](#before-5g). My phone is on AT&T's
+  5G service, and it often struggles to reach 15 Mbps download even when
+  it shows 5G. Even right next to an AT&T cell tower, with full 5G bars, it
+  only got about 17-40 Mbps. With a signal that strong, the slow speeds
+  must come from AT&T's network itself.
+- **Verizon** offered a faster 5G home internet plan, up to 200 Mbps, but I
+  couldn't get a usable signal at my location. I tested its loaner modem,
+  which has four antenna ports on the back for a 4x4 MIMO antenna, with an
+  outdoor antenna for 30-60 minutes during the day. It stayed on one
+  LTE band (B66), at around -88 dBm, the whole time and never found 5G.
+  Speed tests over 15-30 minutes gave only 20-40 Mbps download and upload,
+  and changing the DNS settings made no difference, so I didn't keep it.
+
+### T-Mobile's 5G bands
+
+T-Mobile mainly uses three 5G bands:
+
+- **n71** (600 MHz) reaches the farthest but is the slowest. I got 40-70
+  Mbps on it, which is still better than the 30 Mbps or less I usually get
+  on AT&T, though that depends on the area and how busy the network is.
+- **n41** (2.5 GHz) is the fast one, and gave me my best speeds.
+- **n25** (1900 MHz) is newer for T-Mobile 5G. In my area it covers a
+  slightly smaller area than n41. Its speeds are about the same as n41 in
+  practice, though the upload may be slightly better.
+
+n41 and n25 are the fast bands, and T-Mobile's own 5G home internet
+gateway tries to connect to them automatically. n71 is mostly a long-range
+fallback for when you can't get n41 or n25 at all.
+
+When there's no 5G signal, the modem uses 4G LTE. All three big US
+carriers use LTE bands B2 and B66. AT&T and T-Mobile also use B12, and Verizon
+uses B13 instead. The modem can combine several LTE bands at once (carrier
+aggregation), which makes a big difference. One or two LTE bands gave me
+15-40 Mbps download, but several combined gave up to 120 Mbps (see
+[Speeds I've seen](#speeds-ive-seen)).
+
+If your modem keeps switching to a slower band, you can lock it to the
+bands you want with AT commands (band locking). On a GL.iNet router you
+can do this from its web interface (see [QMI or ECM mode](#qmi-or-ecm-mode)).
+
 ## What you need
 
 | Part | What I use | Notes |
@@ -246,6 +345,40 @@ can snap off the board.
   and a 1 m USB cable, from about $30 in November 2026. I haven't tried it,
   but it avoids the weak plug for only a few dollars more.
 
+### Cooling (optional)
+
+The Waveshare enclosure has a heatsink with a generic blue thermal pad
+between it and the modem. I replaced the pad with a better one, but the
+performance didn't improve much. The RM520N is an
+industrial-grade module. Quectel rates it for -30 °C to +75 °C in normal
+operation, and -40 °C to +85 °C in its extended range, as long as it has a
+heatsink. The heatsink and pad that come with the enclosure already keep it
+within those limits at room temperature. A better pad may still help if the
+modem sits somewhere hot, like a closed box, an attic, or in summer heat.
+
+If you want to do it, these 1.0 mm pads work well:
+
+- Thermalright Extreme Odyssey II, 14.8 W/mK, 1.0 mm
+- Fehonda, 15 W/mK, 1.0 mm
+
+1.0 mm is the usual pad thickness for M.2 SSD heatsinks, and the modem is an
+M.2 card too, so pads sold for M.2 SSDs are the right kind to look for. An
+85 x 45 mm sheet is enough, since the modem is only 30 x 52 mm.
+
+1. Remove all of the old pad.
+2. Draw the modem's shape on a blank sheet of printer paper. Either trace
+   around the modem, or measure its length and width with a ruler and draw
+   the rectangle, using the ruler as a straight edge.
+3. Lay the thermal pad on top of the drawing and cut the pad along the lines
+   with ordinary scissors. Keep the clear protective films on both sides of
+   the pad while you cut, so it keeps its shape.
+4. Peel off both films, lay the pad on the modem, and put the heatsink back
+   on top. Keep the pad off the antenna connectors at the end of the modem.
+
+Match the pad to the gap. A 1.0 mm pad fit my enclosure. A thicker pad can
+stop the heatsink from sitting flat, and a thinner one may not touch the
+modem.
+
 ### The antenna
 
 In my experience, the antenna matters more than anything else in this list.
@@ -256,8 +389,9 @@ else. Only buy a separate 5G antenna if they don't.
 
 **A better antenna only helps if your signal is weak.** If you already get
 a good signal, a higher-gain antenna won't make your connection faster,
-because your speed is then limited by the tower and how busy it is. In the videos I
-watched comparing Waveform's antennas, the higher-gain models got basically
+because your speed is then limited by the tower and how busy it is. In the
+videos I watched comparing Waveform's antennas, the higher-gain models got
+basically
 the same speeds as the others, about 200-340 Mbps download.
 
 Many of the indoor antennas I tried couldn't hold a stable connection in QMI
@@ -311,8 +445,9 @@ own weatherproof cover for the connectors.
   lot more. Its omnidirectional 4x4 antenna, the
   [QuadMini](https://www.waveform.com/products/quadmini), is similar to my
   Quectel one. Waveform rates it at up to 5 dBi. In November 2026 it was
-  about $150-200, roughly two to four times what mine cost. Waveform does publish
-  full spec sheets for its antennas, gain included, which makes them easier
+  about $150-200, roughly two to four times what mine cost. Waveform does
+  publish full spec sheets for its antennas, gain included, which makes them
+  easier
   to compare. Quectel's product page doesn't list the gain, so you have to
   find it in the datasheet PDF.
 - **If you really can't get a signal:** get a directional antenna. I'd
@@ -354,6 +489,33 @@ own weatherproof cover for the connectors.
   antennas (4x4 MIMO), and the enclosure only has four SMA ports. You would
   be paying for four antennas you can't connect.
 
+### The router
+
+The router can be a GL.iNet router, which is the easiest start for
+beginners (see [Router firmware](#router-firmware)), or a PC running
+OpenWrt-based firmware, like mine.
+
+**Check the model before you buy.** Only some GL.iNet routers have the
+hardware for a DIY 5G modem like this one. The router needs a USB 3 Type-A
+port that can run the modem. Some models have no USB port or only USB 2.0.
+GL.iNet lists the routers it has validated with the RM520N-GL on its
+[GL-M2 page](https://docs.gl-inet.com/router/en/4/user_guide/gl-m2/):
+
+- **Wi-Fi 6:** GL-MT3000 (Beryl AX) and GL-MT6000 (Flint 2), both with
+  MediaTek processors, plus the GL-AXT1800 (Slate AX) and GL-AX1800 (Flint)
+- **Wi-Fi 7** (the "BE" in the name comes from 802.11be, the Wi-Fi 7
+  standard): GL-MT3600BE (Beryl 7), GL-BE3600 (Slate 7), GL-BE10000
+  (Slate 7 Pro), GL-BE9300 (Flint 3) and GL-BE6500 (Flint 3e)
+- **No Wi-Fi** (wired only): GL-MT2500 (Brume 2) and GL-MT5000 (Brume 3).
+  These need a separate access point for Wi-Fi (see [Wi-Fi](#wi-fi)).
+
+The GL-M2 is GL.iNet's own M.2-to-USB board for this modem, and it has its
+own DC power supply. A USB-powered enclosure like the Waveshare gets all
+its power from the router's USB port instead, so a router on this list is
+the right start, but not a guarantee. For any other model, search the
+[GL.iNet forum](https://forum.gl-inet.com/) for that model together with
+"RM520N" to see whether others have it working.
+
 ### Wi-Fi
 
 A PC router usually has no Wi-Fi of its own. You don't need to buy separate
@@ -368,39 +530,6 @@ routers, ASUS's Device Discovery app finds them on your network for you.
 For any brand, you can also look the address up in the main router's list
 of DHCP leases.
 
-## Cooling (optional)
-
-The Waveshare enclosure has a heatsink with a generic blue thermal pad
-between it and the modem. I replaced the pad with a better one, but the
-performance didn't improve much. The RM520N is an
-industrial-grade module. Quectel rates it for -30 °C to +75 °C in normal
-operation, and -40 °C to +85 °C in its extended range, as long as it has a
-heatsink. The heatsink and pad that come with the enclosure already keep it
-within those limits at room temperature. A better pad may still help if the
-modem sits somewhere hot, like a closed box, an attic, or in summer heat.
-
-If you want to do it, these 1.0 mm pads work well:
-
-- Thermalright Extreme Odyssey II, 14.8 W/mK, 1.0 mm
-- Fehonda, 15 W/mK, 1.0 mm
-
-1.0 mm is the usual pad thickness for M.2 SSD heatsinks, and the modem is an
-M.2 card too, so pads sold for M.2 SSDs are the right kind to look for. An
-85 x 45 mm sheet is enough, since the modem is only 30 x 52 mm.
-
-1. Remove all of the old pad.
-2. Draw the modem's shape on a blank sheet of printer paper. Either trace
-   around the modem, or measure its length and width with a ruler and draw
-   the rectangle, using the ruler as a straight edge.
-3. Lay the thermal pad on top of the drawing and cut the pad along the lines
-   with ordinary scissors. Keep the clear protective films on both sides of
-   the pad while you cut, so it keeps its shape.
-4. Peel off both films, lay the pad on the modem, and put the heatsink back
-   on top. Keep the pad off the antenna connectors at the end of the modem.
-
-Match the pad to the gap. A 1.0 mm pad fit my enclosure. A thicker pad can stop the
-heatsink from sitting flat, and a thinner one may not touch the modem.
-
 ## Router firmware
 
 You need router firmware that supports 5G modems. All of these are based on
@@ -409,8 +538,9 @@ OpenWrt.
 **If you're new to 5G modems, start with a GL.iNet router and GL.iNet's
 own firmware.** Its 5G modem tools are right there in the web interface:
 sending AT commands, switching the usbnet mode, and checking the signal
-(see [QMI or ECM mode](#qmi-or-ecm-mode), which also explains how to check
-that a GL.iNet model works with a DIY modem before you buy it). X-WRT,
+(see [QMI or ECM mode](#qmi-or-ecm-mode), and [The router](#the-router) for
+how to check that a GL.iNet model works with a DIY modem before you buy
+it). X-WRT,
 which I use now, doesn't include an easy way to send AT commands to the
 modem or change its usbnet mode. For that, you can plug the modem into a
 Windows computer and use Quectel's own software (see
@@ -432,7 +562,7 @@ Windows computer and use Quectel's own software (see
   the download for it, while a GitHub release is one long list of files.
   The website says X-WRT works with 5G modems. Whether a particular router
   can run one is a hardware question. On a router like a GL.iNet, check the
-  USB port and power first (see [QMI or ECM mode](#qmi-or-ecm-mode)).
+  USB port and power first (see [The router](#the-router)).
 - **GL.iNet** routers run GL.iNet's own OpenWrt-based firmware and are easy
   for beginners. I used one to test my antenna outside. After a while,
   though, I had strange NAT problems with it. My WireGuard VPN stopped
@@ -470,8 +600,9 @@ Windows computer and use Quectel's own software (see
   so I quickly switched back to GL.iNet's firmware, and I don't know how
   good its modem tools are. I'd only recommend it if you're comfortable
   with the router's terminal, because its web interface is in Chinese by
-  default, menus included, and it doesn't switch to English by itself. To change it, run
-  `uci set luci.main.lang='en'; uci commit luci` on the router's console or
+  default, menus included, and it doesn't switch to English by itself. To
+  change it, run `uci set luci.main.lang='en'; uci commit luci` on the
+  router's console or
   over SSH. The setting is also in the web interface, under System > System
   > Language and Style, but you'd have to find it in Chinese.
 - **ROOter** is built for cellular modems. I haven't tested it, and I
@@ -482,48 +613,52 @@ Windows computer and use Quectel's own software (see
   can install them as packages, but that needs a working internet connection
   first, so it's harder for a first build.
 - **OPNsense** and **pfSense** are popular router and firewall systems,
-  and many people on YouTube recommend them, but they won't work directly
-  with a 5G modem like this one. Both are based on FreeBSD, not Linux. When
-  I tried OPNsense with my modem, it recognized the USB device, but it only
-  has drivers for older, 4G LTE-era USB modems, not newer 5G modems like
-  the RM520N (it has no QMI driver). pfSense uses the same FreeBSD drivers.
-  I didn't try ECM mode with OPNsense, because I wanted the static IP on my
-  own router. With the modem in ECM mode or behind a separate 5G router, you
-  get double NAT and no static IP on your own router.
+  but they won't work directly with a 5G modem like this one. See
+  [OPNsense and pfSense](#opnsense-and-pfsense) below.
 
-  Both also officially run only on 64-bit x86 (amd64) PCs, so they can't
-  run on a GL.iNet router or an ARM board like a Raspberry Pi. It doesn't
-  have to be a desktop, though. OPNsense's minimum is a 1 GHz dual-core CPU
-  with 3 GB of RAM, so a small, low-power x86 mini PC is enough.
+### OPNsense and pfSense
 
-  They also work best with Intel network cards. FreeBSD's drivers for
-  Realtek and some other network chips are weaker. OPNsense needs a
-  separate plugin (os-realtek-re) for many Realtek cards, and users still
-  reported dropped links with them in 2026. In the YouTube videos I
-  watched, ServeTheHome and Lawrence Systems kept recommending Intel
-  network cards for these systems. If your PC only has Realtek or other
-  network ports, you can run OPNsense or pfSense as a virtual machine in
-  Proxmox VE instead. Proxmox handles the real network card with its Linux
-  drivers and gives the virtual machine a virtual one. It can show the VM an
-  emulated Intel card (E1000), but that one is limited to 1 Gb, so Proxmox's
-  VirtIO card is usually the better choice. OPNsense and pfSense both
-  support it.
+OPNsense and pfSense are popular router and firewall systems, and many
+people on YouTube recommend them, but they won't work directly with a 5G
+modem like this one. Both are based on FreeBSD, not Linux. When
+I tried OPNsense with my modem, it recognized the USB device, but it only
+has drivers for older, 4G LTE-era USB modems, not newer 5G modems like
+the RM520N (it has no QMI driver). pfSense uses the same FreeBSD drivers.
+I didn't try ECM mode with OPNsense, because I wanted the static IP on my
+own router. With the modem in ECM mode or behind a separate 5G router, you
+get double NAT and no static IP on your own router.
 
-  Between the two, I chose OPNsense. pfSense CE wouldn't let me download it
-  without creating an account on Netgate's online store and checking out a
-  free order, which didn't feel right for free, open-source software,
-  especially for privacy. OPNsense downloads directly from its website. OPNsense also
-  supported Intel's i226 network chip, which many small firewall mini PCs
-  use for their 2.5 Gb ports, before pfSense CE did. pfSense CE only got
-  full support for it in version 2.7 in 2023, and both support it now. To
-  use either one as your firewall anyway, see
-  [Using OPNsense or pfSense as a firewall](#using-opnsense-or-pfsense-as-a-firewall).
+Both also officially run only on 64-bit x86 (amd64) PCs, so they can't
+run on a GL.iNet router or an ARM board like a Raspberry Pi. It doesn't
+have to be a desktop, though. OPNsense's minimum is a 1 GHz dual-core CPU
+with 3 GB of RAM, so a small, low-power x86 mini PC is enough.
 
-### Using OPNsense or pfSense as a firewall
+They also work best with Intel network cards. FreeBSD's drivers for
+Realtek and some other network chips are weaker. OPNsense needs a
+separate plugin (os-realtek-re) for many Realtek cards, and users still
+reported dropped links with them in 2026. In the YouTube videos I
+watched, ServeTheHome and Lawrence Systems kept recommending Intel
+network cards for these systems. If your PC only has Realtek or other
+network ports, you can run OPNsense or pfSense as a virtual machine in
+Proxmox VE instead. Proxmox handles the real network card with its Linux
+drivers and gives the virtual machine a virtual one. It can show the VM an
+emulated Intel card (E1000), but that one is limited to 1 Gb, so Proxmox's
+VirtIO card is usually the better choice. OPNsense and pfSense both
+support it.
 
-If you really want OPNsense or pfSense, put it behind the router that runs
-the modem. The GL.iNet or X-WRT router keeps the modem in QMI mode and holds
-the static IP, and the OPNsense or pfSense computer becomes the firewall and
+Between the two, I chose OPNsense. pfSense CE wouldn't let me download it
+without creating an account on Netgate's online store and checking out a
+free order, which didn't feel right for free, open-source software,
+especially for privacy. OPNsense downloads directly from its website.
+OPNsense also supported Intel's i226 network chip, which many small
+firewall mini PCs use for their 2.5 Gb ports, before pfSense CE did.
+pfSense CE only got full support for it in version 2.7 in 2023, and both
+support it now.
+
+**Using one as a firewall.** If you really want OPNsense or pfSense, put it
+behind the router that runs the modem. The GL.iNet or X-WRT router keeps
+the modem in QMI mode and holds the static IP, and the OPNsense or pfSense
+computer becomes the firewall and
 main router for the rest of your network. The order is the 5G modem, then
 the GL.iNet or X-WRT router, then OPNsense or pfSense, then everything else.
 
@@ -573,34 +708,14 @@ one with an AT command, and the setting is saved in the modem.
 
 The easiest way to do this as a beginner is with a GL.iNet router that has
 a USB 3 Type-A port, such as the GL-MT3000 (Beryl AX) or GL-MT6000
-(Flint 2). Plug the modem's USB enclosure into it. GL.iNet's firmware is
+(Flint 2). See [The router](#the-router) for which models work. Plug the
+modem's USB enclosure into it. GL.iNet's firmware is
 its own interface on top of OpenWrt, and its web interface lets you:
 
 - switch the modem between QMI, RMNET, ECM, RNDIS and MBIM
 - check the 5G or 4G LTE signal
 - type AT commands to the modem, for the commands above or for band
   locking (see [T-Mobile's 5G bands](#t-mobiles-5g-bands))
-
-**Check the model before you buy.** Only some GL.iNet routers have the
-hardware for a DIY 5G modem like this one. The router needs a USB 3 Type-A
-port that can run the modem. Some models have no USB port or only USB 2.0.
-GL.iNet lists the routers it has validated with the RM520N-GL on its
-[GL-M2 page](https://docs.gl-inet.com/router/en/4/user_guide/gl-m2/):
-
-- **Wi-Fi 6:** GL-MT3000 (Beryl AX) and GL-MT6000 (Flint 2), both with
-  MediaTek processors, plus the GL-AXT1800 (Slate AX) and GL-AX1800 (Flint)
-- **Wi-Fi 7** (the "BE" in the name comes from 802.11be, the Wi-Fi 7
-  standard): GL-MT3600BE (Beryl 7), GL-BE3600 (Slate 7), GL-BE10000
-  (Slate 7 Pro), GL-BE9300 (Flint 3) and GL-BE6500 (Flint 3e)
-- **No Wi-Fi** (wired only): GL-MT2500 (Brume 2) and GL-MT5000 (Brume 3).
-  These need a separate access point for Wi-Fi (see [Wi-Fi](#wi-fi)).
-
-The GL-M2 is GL.iNet's own M.2-to-USB board for this modem, and it has its
-own DC power supply. A USB-powered enclosure like the Waveshare gets all
-its power from the router's USB port instead, so a router on this list is
-the right start, but not a guarantee. For any other model, search the
-[GL.iNet forum](https://forum.gl-inet.com/) for that model together with
-"RM520N" to see whether others have it working.
 
 **Which one to use:**
 
@@ -612,101 +727,6 @@ the right start, but not a guarantee. For any other model, search the
   The modem runs its own router and gives your router a private address,
   which adds a second layer of NAT. Without a static IP you probably can't
   host anything from home anyway, so you lose little.
-
-## Choosing a carrier
-
-Coverage and speeds depend a lot on where you live, so treat this as one
-location's results and test where you are.
-
-To find out whether a carrier has any signal at your home before you sign
-up, try it on a phone first. Switch the phone to that carrier (with its SIM
-or eSIM) and check the signal with an app like Cellular-Z on Android, which
-shows which bands you get and how strong they are.
-
-A few years ago, Verizon and T-Mobile also offered free 7- or 15-day trials
-of their 5G home internet. I don't know if they still do, but it's worth
-asking, since a trial lets you test with the real equipment at home.
-
-**5G home internet is tied to one address.** When you sign up, the carrier
-asks for the street address where you'll use it. I've heard the loaned
-gateways have GPS, and that if you take one traveling, for example across
-the country in an RV, the carrier may cancel the service. It's meant for
-the address you signed up with.
-
-Your own modem doesn't change that. It has no GPS fix unless you connect a
-GPS antenna, but the carrier always sees which towers your modem connects
-to, so it still knows roughly where it is. If you want internet while
-traveling, look for a plan the carrier sells for that, such as a mobile or
-RV plan.
-
-**Use a home or business internet plan, not a phone plan.** Don't put the
-SIM card from a regular phone plan in the modem. Even "unlimited" phone
-plans only include a limited amount of hotspot (tethering) data, often
-50 GB a month or less. The carrier can tell the SIM is in a modem rather
-than a phone, for example from the device's IMEI. So in a 5G modem, a phone
-SIM either won't work at all, or everything you use counts against that
-hotspot allowance, which a household can use up in a few days.
-
-**On AT&T or Verizon, check the modem's IMEI first.** Both keep a whitelist
-of devices allowed on their network. Before you sign up, give them your
-modem's IMEI and ask them to check that it's compatible. The IMEI is printed
-on the modem's label, and the AT command `AT+GSN` also shows it. Quectel's
-5G modems should be on the whitelist at all the big carriers. When I gave a
-Verizon store the IMEI of my RM520N, they said it was compatible. I haven't
-checked with AT&T.
-
-**Buy from the carrier itself, not a third-party reseller.** We once had
-4G LTE home internet through a third-party company. It was sold as
-unlimited, but it had a hidden 200-250 GB monthly limit, and the reseller
-couldn't do anything when AT&T cut us off (see [Before 5G](#before-5g)).
-Today the carriers sell 5G home internet themselves, so there's no reason to
-go through a middle man.
-
-My results:
-
-- **T-Mobile** gave me the fastest speeds for the lowest price, which is why
-  the rest of this guide is about T-Mobile.
-- **AT&T** limits its 5G home internet to 100 Mbps or less, and it says so in
-  its own paperwork. I didn't try it, for that reason and because of the
-  cutoffs described in [Before 5G](#before-5g). My phone is on AT&T's
-  5G service, and it often struggles to reach 15 Mbps download even when
-  it shows 5G. Even right next to an AT&T cell tower, with full 5G bars, it
-  only got about 17-40 Mbps. With a signal that strong, the slow speeds
-  must come from AT&T's network itself.
-- **Verizon** offered a faster 5G home internet plan, up to 200 Mbps, but I
-  couldn't get a usable signal at my location. I tested its loaner modem,
-  which has four antenna ports on the back for a 4x4 MIMO antenna, with an
-  outdoor antenna for 30-60 minutes during the day. It stayed on one
-  LTE band (B66), at around -88 dBm, the whole time and never found 5G.
-  Speed tests over 15-30 minutes gave only 20-40 Mbps download and upload,
-  and changing the DNS settings made no difference, so I didn't keep it.
-
-### T-Mobile's 5G bands
-
-T-Mobile mainly uses three 5G bands:
-
-- **n71** (600 MHz) reaches the farthest but is the slowest. I got 40-70
-  Mbps on it, which is still better than the 30 Mbps or less I usually get
-  on AT&T, though that depends on the area and how busy the network is.
-- **n41** (2.5 GHz) is the fast one, and gave me my best speeds.
-- **n25** (1900 MHz) is newer for T-Mobile 5G. In my area it covers a
-  slightly smaller area than n41. Its speeds are about the same as n41 in
-  practice, though the upload may be slightly better.
-
-n41 and n25 are the fast bands, and T-Mobile's own 5G home internet
-gateway tries to connect to them automatically. n71 is mostly a long-range
-fallback for when you can't get n41 or n25 at all.
-
-When there's no 5G signal, the modem uses 4G LTE. All three big US
-carriers use LTE bands B2 and B66. AT&T and T-Mobile also use B12, and Verizon
-uses B13 instead. The modem can combine several LTE bands at once (carrier
-aggregation), which makes a big difference. One or two LTE bands gave me
-15-40 Mbps download, but several combined gave up to 120 Mbps (see
-[Speeds I've seen](#speeds-ive-seen)).
-
-If your modem keeps switching to a slower band, you can lock it to the
-bands you want with AT commands (band locking). On a GL.iNet router you
-can do this from its web interface (see [QMI or ECM mode](#qmi-or-ecm-mode)).
 
 ## T-Mobile business internet
 
@@ -812,7 +832,7 @@ That breaks two things:
   address on your router: a static IP, or a changing public address kept up
   to date with DDNS. Behind CGNAT you have neither. If you only need to
   reach your own devices from outside, ZeroTier works without a public
-  address (see [Remote access with WireGuard](#remote-access-with-wireguard)).
+  address (see [Remote access](#remote-access)).
 - **Peer-to-peer games**, which connect players directly to each other, such
   as Nintendo Switch games, GTA V Online, and Forza Horizon 4 and newer Forza
   games. Behind CGNAT or a second layer of NAT they often fail to join or
@@ -837,7 +857,7 @@ middle column.
 A static IP only fixes the NAT problems. It doesn't help with the speed or
 the slow periods at night described in [Speeds I've seen](#speeds-ive-seen).
 
-## Remote access with WireGuard
+## Remote access
 
 With a static IP you can reach your home network from anywhere. I run a
 WireGuard VPN server on a separate machine on my network, not on the router
@@ -896,8 +916,9 @@ A UPS (uninterruptible power supply, a battery backup) keeps your internet
 running during a power outage. Plug the router and everything your internet
 depends on into it: the router (the modem gets its power from the router
 over USB), the Wi-Fi access point, and the computer running AdGuard Home if
-you use one (see [Home network tips](home-network.md#dns-and-ad-blocking)). That gives you about 15-60 minutes of internet, depending on
-the size of the UPS and how much power your equipment uses. A PC router
+you use one (see [Home network tips](home-network.md#dns-and-ad-blocking)).
+That gives you about 15-60 minutes of internet, depending on the size of
+the UPS and how much power your equipment uses. A PC router
 uses more power than a small router like a GL.iNet.
 
 As long as the cell tower still has power, 5G home internet keeps working
@@ -931,7 +952,7 @@ through the outage on the UPS.
 - **To see what the router is doing**, read its system log with `logread`,
   or `logread -f` to watch it live.
 
-### Quectel's Windows tools
+## Quectel's Windows tools
 
 Quectel makes Windows software for its modems. You can use it to update
 the modem's firmware, and it's also a way out if something goes badly
