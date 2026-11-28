@@ -11,6 +11,7 @@ They work with any internet connection.
   - [2.5 Gb Ethernet](#25-gb-ethernet)
   - [Managed switches](#managed-switches)
 - [DNS and ad blocking](#dns-and-ad-blocking)
+- [Router monitoring dashboard](#router-monitoring-dashboard)
 - [License](#license)
 
 ## Wi-Fi routers
@@ -155,6 +156,26 @@ ESP32 boards, can't run AdGuard Home at all.
 
 If a website or app stops working after you add a blocklist, look for a
 blocked domain in AdGuard Home's query log and allow it.
+
+## Router monitoring dashboard
+
+If you like tinkering, you can collect your router's statistics, like
+traffic, connections and Wi-Fi clients, on a separate Prometheus and
+Grafana server and get a dashboard of them. Prometheus collects and stores
+the numbers, and Grafana draws the dashboard. Run them on another computer,
+not on the router, for example the Linux computer from
+[DNS and ad blocking](#dns-and-ad-blocking). On GL.iNet or X-WRT, there are
+two common ways to get the numbers from the router:
+
+- **SNMP.** Install the `snmpd` package on the router. Prometheus can't
+  read SNMP by itself, so also run Prometheus's SNMP exporter on the
+  server. This works for other devices that support SNMP too, but cheap
+  managed switches like Horaco and Hasivo usually don't have SNMP at all.
+- **prometheus-node-exporter-lua.** This OpenWrt package serves the
+  router's statistics in Prometheus's own format, so Prometheus can read
+  them directly. Ready-made Grafana dashboards exist for it, such as
+  dashboard 11147. By default it only answers on the router itself, so set
+  its listen interface to `lan`.
 
 ## License
 

@@ -452,6 +452,14 @@ Windows computer and use Quectel's own software (see
   settings for risks, network quality monitoring, and VLANs in the admin
   panel.
 
+  Because GL.iNet's firmware is OpenWrt underneath, you can also add
+  OpenWrt packages if you like tinkering, under APPLICATIONS > Plug-ins, or
+  open LuCI, OpenWrt's own settings page, under SYSTEM > Advanced Settings.
+  GL.iNet says not to update the packages it installed itself, such as
+  AdGuard Home and Tailscale. For one thing you can add, a monitoring
+  dashboard, see
+  [Home network tips](home-network.md#router-monitoring-dashboard).
+
   GL.iNet routers can also be flashed with other OpenWrt-based firmware. I
   tried X-WRT on my GL.iNet Flint 2 (GL-MT6000). Flashing replaces GL.iNet's
   own interface, including the modem settings and AT command box described
