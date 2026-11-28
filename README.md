@@ -456,9 +456,14 @@ mode.
 - **Stock OpenWrt** doesn't include modem drivers in its standard image. You
   can install them as packages, but that needs a working internet connection
   first, so it's harder for a first build.
-- **OPNsense** is based on FreeBSD, not Linux, so it has no QMI drivers. You
-  would have to use ECM mode or a separate 5G router, which means double NAT
-  and no static IP on your own router.
+- **OPNsense** is a popular router OS, and many people on YouTube recommend
+  it, but it won't work directly with a 5G modem like this one. It's based
+  on FreeBSD, not Linux. When I tried it with my modem, it recognized the
+  USB device, but it only has drivers for older, 4G LTE-era USB modems, not
+  newer 5G modems like the RM520N (it has no QMI driver). I didn't try ECM
+  mode with it, because I wanted the static IP on my own router: with the
+  modem in ECM mode or behind a separate 5G router, you get double NAT and
+  no static IP on your own router.
 
 ## QMI or ECM mode
 
