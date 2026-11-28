@@ -85,11 +85,15 @@ power, at about 1.6 W idle. That review was of the unmanaged version, but
 the managed one is built on the same Realtek chips. In 2023 ServeTheHome
 paid about $95 for the unmanaged one, and the managed one cost about the
 same, around $85 on sale. Prices have come down a lot since then. The
-managed version supports 802.1Q VLANs, QoS (traffic priority), spanning
-tree (STP/RSTP, which stops network loops), IGMP snooping and link
-aggregation. It doesn't get firmware updates as regularly as an ASUS or
-GL.iNet router or a Quectel modem, but its settings and features are
-already good enough for a home network.
+managed version supports 802.1Q VLANs, QoS, spanning tree (STP/RSTP,
+which stops network loops), IGMP snooping and link aggregation. It doesn't
+get firmware updates as regularly as an ASUS or GL.iNet router or a
+Quectel modem, but its settings and features are already good enough for
+a home network.
+
+Its QoS has up to 8 queues. You put each port in a queue and give each
+queue its own priority. The switch then takes turns between the queues by
+weighted round robin, so higher-priority queues get more of the bandwidth.
 
 A managed switch lets you split your network into VLANs, which are separate
 virtual networks on the same switch. For example, you can put the access
