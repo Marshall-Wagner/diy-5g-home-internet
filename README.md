@@ -28,6 +28,8 @@ checked then.
 - [Speeds I've seen](#speeds-ive-seen)
 - [Static IP, CGNAT and gaming](#static-ip-cgnat-and-gaming)
 - [Remote access with WireGuard](#remote-access-with-wireguard)
+- [DNS and ad blocking](#dns-and-ad-blocking)
+- [Power outages](#power-outages)
 - [Troubleshooting](#troubleshooting)
 - [License](#license)
 
@@ -758,6 +760,47 @@ Never make router or modem changes that take the WAN down while you are
 connected over this VPN. The VPN goes down with the WAN, and you lose access
 until you get home. Do those changes from your home network or the router's
 console.
+
+## DNS and ad blocking
+
+GL.iNet's firmware includes two DNS tools, Unbound and AdGuard Home. I
+recommend AdGuard Home: it blocks ads and trackers for every device on your
+network, and you can add a lot of blocklists to it. For the DNS servers it
+forwards to, pick one of the encrypted options, such as NextDNS, Cloudflare
+or Control D, so your DNS lookups aren't sent across the internet in plain
+text.
+
+If you have a separate Linux computer that's always on, you can run
+AdGuard Home on it instead, and set the GL.iNet router's Unbound option to
+forward DNS queries to it. In my experience that's much quicker and better
+than dnsmasq, the DNS server OpenWrt uses by default. Every device on your
+network then depends on that computer for DNS, so keep it running: if it's
+off, websites stop loading. It doesn't need to be powerful: a small 64-bit
+ARM board like a Raspberry Pi or Orange Pi is enough for a home's DNS, and
+it uses little power, which also helps on a UPS (see
+[Power outages](#power-outages)). For the same reason, the GL.iNet router
+can run AdGuard Home itself just fine: it has a similar ARM processor.
+
+Use Linux on that computer. AdGuard Home also has a Windows version, but
+in my experience it had a lot of strange issues. And it needs a board that
+runs a full operating system: microcontroller boards, like most STM32 or
+ESP32 boards, can't run AdGuard Home at all.
+
+If a website or app stops working after you add a blocklist, look for a
+blocked domain in AdGuard Home's query log and allow it.
+
+## Power outages
+
+A UPS (uninterruptible power supply, a battery backup) keeps your internet
+running during a power outage. Plug the router and everything your internet
+depends on into it: the router (the modem gets its power from the router
+over USB), the Wi-Fi access point, and the computer running AdGuard Home if
+you use one. That gives you about 15-60 minutes of internet, depending on
+the size of the UPS and how much power your equipment uses. A PC router
+uses more power than a small router like a GL.iNet.
+
+As long as the cell tower still has power, 5G home internet keeps working
+through the outage on the UPS.
 
 ## Troubleshooting
 
