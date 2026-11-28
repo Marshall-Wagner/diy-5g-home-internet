@@ -419,9 +419,9 @@ of your network. You can do the same for smart TVs and other smart home
 devices, so if one of them is hacked, it can't reach your computers. Your
 router has to support VLANs too. OpenWrt-based firmware like X-WRT does.
 
-The main difference from a router like a GL.iNet or ASUS is firmware
-updates. These cheap switches rarely get them, so a security problem found
-later may never be fixed. For example, one Sodola model got a security
+The main security difference between these switches and a router like a
+GL.iNet or ASUS is firmware updates. The switches rarely get them, so a
+security problem found later may never be fixed. For example, one Sodola model got a security
 advisory (CVE-2026-27751) in 2026 because its admin/admin login never asks
 to be changed. Set your own password when you first log in, and only open
 the settings page from your own network.
