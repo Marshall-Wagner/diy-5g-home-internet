@@ -419,15 +419,21 @@ of your network. You can do the same for smart TVs and other smart home
 devices, so if one of them is hacked, it can't reach your computers. Your
 router has to support VLANs too. OpenWrt-based firmware like X-WRT does.
 
-Cheap managed switches have weak security of their own, so set them up
-carefully:
+The main difference from a router like a GL.iNet or ASUS is firmware
+updates. These cheap switches rarely get them, so a security problem found
+later may never be fixed. For example, one Sodola model got a security
+advisory (CVE-2026-27751) in 2026 because its admin/admin login never asks
+to be changed. Set your own password when you first log in, and only open
+the settings page from your own network.
 
-- Change the admin password right away. Some come with the login
-  admin/admin and never ask you to change it. One Sodola model got a
-  security advisory (CVE-2026-27751) for exactly that in 2026.
-- Only open the switch's settings page from your own network, never over
-  the internet. These switches usually use plain HTTP, so the password
-  isn't encrypted on the way.
+When you're away from home, connect to your WireGuard VPN first (see
+[Remote access with WireGuard](#remote-access-with-wireguard)) instead of
+opening the switch to the internet. WireGuard encrypts everything between
+your phone or laptop and your WireGuard server, so the trip across the
+internet is protected. From the WireGuard server to the switch, it's
+ordinary traffic on your home network. Be careful changing VLAN settings
+over the VPN, because a mistake can cut off your own connection until you
+get home.
 
 ## Cooling (optional)
 
@@ -870,16 +876,23 @@ With a static IP you can reach your home network from anywhere. I run a
 WireGuard VPN server on a separate machine on my network, not on the router
 itself.
 
+If you have a GL.iNet router, you can run the server there instead.
+GL.iNet's firmware has a WireGuard server built in, under VPN > WireGuard
+Server (or the VPN Dashboard on firmware 4.7 and older).
+
 I prefer WireGuard to OpenVPN. WireGuard is built into the Linux kernel, so
 there's nothing extra to install. For good performance, OpenVPN needed an
 extra kernel module, DCO (data channel offload). I uninstalled OpenVPN, and
-WireGuard gave me the same experience without any add-ons.
+WireGuard gave me the same experience without any add-ons. GL.iNet's own
+numbers show the same difference. It rates the Flint 2 at up to 900 Mbps
+over WireGuard, but only about 190 Mbps over OpenVPN without DCO.
 
 To set it up:
 
-1. Set up a WireGuard server on any machine on your network.
-2. In the router's firewall settings, forward the WireGuard port (UDP) to
-   that machine.
+1. Set up a WireGuard server, either on a GL.iNet router itself or on any
+   machine on your network.
+2. If the server is on a separate machine, forward the WireGuard port (UDP)
+   to that machine in the router's firewall settings.
 3. Test it from outside your network, for example from a phone on cellular
    data with Wi-Fi turned off.
 
