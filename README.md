@@ -444,6 +444,14 @@ Windows computer and use Quectel's own software (see
   access point behind the new router, so it didn't go to waste and I didn't
   need to buy separate Wi-Fi equipment.
 
+  GL.iNet also kept adding features to the Flint 2's firmware long after it
+  came out, far more than I've seen from other router brands. Firmware 4.9
+  added content filtering based on DPI (deep packet inspection, which
+  recognizes apps and websites by their traffic) and reworked the parental
+  controls. Firmware 4.11 added a security scan that checks the router's
+  settings for risks, network quality monitoring, and VLANs in the admin
+  panel.
+
   GL.iNet routers can also be flashed with other OpenWrt-based firmware. I
   tried X-WRT on my GL.iNet Flint 2 (GL-MT6000). Flashing replaces GL.iNet's
   own interface, including the modem settings and AT command box described

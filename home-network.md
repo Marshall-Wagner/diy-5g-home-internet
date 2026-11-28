@@ -95,12 +95,21 @@ Its QoS has up to 8 queues. You put each port in a queue and give each
 queue its own priority. The switch then takes turns between the queues by
 weighted round robin, so higher-priority queues get more of the bandwidth.
 
+GL.iNet routers have QoS too, under FLOW CONTROL > QoS on firmware 4.9 and
+newer. It can't run together with Network Acceleration, the setting that
+lets the router's chip forward traffic in hardware instead of with its CPU,
+so GL.iNet's firmware turns acceleration off when you turn QoS on. A
+switch's QoS doesn't have that tradeoff, because the switch chip handles
+its queues in hardware.
+
 A managed switch lets you split your network into VLANs, which are separate
 virtual networks on the same switch. For example, you can put the access
 point for your guest Wi-Fi on its own VLAN, so guests can't reach the rest
 of your network. You can do the same for smart TVs and other smart home
 devices, so if one of them is hacked, it can't reach your computers. Your
-router has to support VLANs too. OpenWrt-based firmware like X-WRT does.
+router has to support VLANs too. OpenWrt-based firmware like X-WRT does,
+and GL.iNet's own firmware has had them in its admin panel since version
+4.11, under Network > LAN > Add A New Network.
 
 The main security difference between these switches and a router like a
 GL.iNet or ASUS is firmware updates. The switches rarely get them, so a
