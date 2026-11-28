@@ -674,7 +674,11 @@ business internet.
 more stable upload speed than both 4G LTE and 5G NSA, which matters if you
 want to live stream. When the connection was working well, I had 15-40 Mbps
 upload most of the time, which is comfortably enough for a typical 1080p
-stream.
+stream. If you need more upload than that, your best options are 5G SA
+with several bands combined, like the last row of the table, or fiber,
+which usually uploads as fast as it downloads. Some cable companies are
+also moving to newer DOCSIS versions with faster upload, but DOCSIS 3.0
+cable stays around 40 Mbps (see below).
 
 **Expect slow periods at night.** In fall 2025 and spring 2026, on some
 nights, my speed dropped to around 2 Mbps, sometimes under 1 Mbps, then
@@ -689,6 +693,12 @@ around the US. Evenings are when the most people use the network, and
 carriers often do maintenance overnight, so either could explain it. Run
 your speed tests at different times of day before you decide what your
 connection can do.
+
+**Latency compared with cable.** For comparison, from what I've seen,
+DOCSIS 3.0 cable internet gets up to about 1 Gbps download and 40 Mbps
+upload, with 30-40 ms of latency in speed tests and in games. So when the
+tower isn't slowed down, 5G home internet's latency is about as good as
+cable's, and fine for gaming. Starlink's latency is OK for gaming too.
 
 ## Static IP, CGNAT and gaming
 
