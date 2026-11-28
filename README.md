@@ -83,7 +83,7 @@ didn't trust AT&T for home internet.
 Every option had a catch. The local provider was slow, but it was
 unlimited, so at least it never cut us off. The reseller looked better on
 paper because it was sold as unlimited. Plans with a monthly cap had the
-same problem we ran into with the reseller: AT&T's own rural LTE service,
+same problem we ran into with the reseller. AT&T's own rural LTE service,
 Fixed Wireless Internet, which it offered in some rural areas from 2017,
 had a 160 GB cap when it launched. Satellite internet from HughesNet,
 Viasat and Dish worked the same way back then: 8-20 Mbps download with a
@@ -95,8 +95,8 @@ less, which is barely usable.
 Starlink is the next step up from the older satellite internet companies:
 HughesNet, Dish and Viasat. It's better than all of them. Its fastest home
 plan, Residential Max, costs about $130-140 a month depending on your
-address, which is still cheaper than Viasat at $200-400 a month. It still
-costs more than 5G home internet.
+address, which is still cheaper than Viasat at $200-400 a month. It costs
+more than 5G home internet, though.
 
 If 5G is available where you live, it's much cheaper than Starlink. I
 haven't had Starlink myself, but family members and other people who tested
@@ -192,7 +192,7 @@ towers support them. If you buy one, check that it works over USB (unlike
 the GLAP above) and that your router firmware supports it.
 
 **Avoid 5G RedCap modems** (for example ones based on the Snapdragon X35).
-RedCap means "reduced capability": it is a cut-down 5G made for cheap,
+RedCap means "reduced capability". It is a cut-down 5G made for cheap,
 low-power devices like smartwatches and sensors. It uses a much narrower
 slice of the band, can't combine bands, has fewer antennas, and tops out at
 around 220 Mbps download. It is often advertised with "low latency", but
@@ -459,7 +459,7 @@ M.2 card too, so pads sold for M.2 SSDs are the right kind to look for. An
 4. Peel off both films, lay the pad on the modem, and put the heatsink back
    on top. Keep the pad off the antenna connectors at the end of the modem.
 
-Match the pad to the gap: 1.0 mm fit my enclosure. A thicker pad can stop the
+Match the pad to the gap. A 1.0 mm pad fit my enclosure. A thicker pad can stop the
 heatsink from sitting flat, and a thinner one may not touch the modem.
 
 ## Router firmware
