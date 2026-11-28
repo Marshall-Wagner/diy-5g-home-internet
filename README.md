@@ -19,6 +19,7 @@ checked then.
   - [Compared with Starlink](#compared-with-starlink)
 - [What you need](#what-you-need)
   - [Wi-Fi](#wi-fi)
+  - [Ethernet switch](#ethernet-switch)
 - [Cooling (optional)](#cooling-optional)
 - [Router firmware](#router-firmware)
   - [Using OPNsense or pfSense as a firewall](#using-opnsense-or-pfsense-as-a-firewall)
@@ -173,8 +174,10 @@ mmWave, the very high-frequency 5G some carriers use in parts of cities.
 When I bought mine, it was much cheaper on AliExpress or Alibaba (about
 $110-160) than on Amazon ($220-240). Prices have gone up since. In
 November 2026, most AliExpress listings for the RM520N-GL were about
-$185-300. Be careful with listings far below that, because they may be fake, used
-or refurbished.
+$185-300. Be careful with listings far below that, because they may be
+fake, used or refurbished. AliExpress orders usually take about 2-4 weeks
+to arrive. If an order arrives after its estimated delivery date,
+AliExpress usually gives you a small coupon, about $1-3, for a later order.
 
 I chose this modem, which uses Qualcomm's Snapdragon X62 chip, for its 5G
 SA support and for carrier aggregation, which combines two 5G bands for more
@@ -361,6 +364,61 @@ hard to find later when you want to log in to its settings. For ASUS
 routers, ASUS's Device Discovery app finds them on your network for you.
 For any brand, you can also look the address up in the main router's list
 of DHCP leases.
+
+### Ethernet switch
+
+Most routers have only a few fast Ethernet ports. The GL.iNet Flint 2
+(GL-MT6000) has two 2.5 Gb ports, one of them the WAN port by default, plus
+four 1 Gb ports. While I used it as my router, I connected a 2.5 Gb switch
+with 10 Gb SFP+ ports to it to get more fast ports. SFP+ ports take a small
+fiber or copper module, for example for a PC with a 10 Gb network card.
+
+This is less of a problem on GL.iNet's newer Wi-Fi 7 routers. The Flint 3
+(GL-BE9300) and Flint 3e (GL-BE6500) each have five 2.5 Gb ports: one WAN,
+one that can be WAN or LAN, and three LAN. You can still add a switch if
+you need more 2.5 Gb ports.
+
+I recommend 2.5 Gb Ethernet for everything wired. Many PC motherboards
+from about 2020 on already have a 2.5 Gb port. The MSI MAG B550 Tomahawk,
+for example, has one with a Realtek RTL8125B network chip. Your 5G
+internet is slower than 1 Gb anyway, so 2.5 Gb won't make the internet
+faster, but it does speed up transfers inside your home, like between PCs
+or to a network drive.
+
+**Get a managed switch, and wait for a sale.** On AliExpress, unmanaged
+2.5 Gb switches with the same ports are only about $5-10 cheaper than
+managed ones. A small managed one is often marked down to about $44, and
+the coupons during AliExpress sale events bring it to about $35-40. Ones
+with more ports cost more.
+
+One brand to look at is Horaco. ServeTheHome reviewed its 8-port 2.5 Gb
+switch with a 10 Gb SFP+ port in 2023 and found it cheap, silent and low
+power, at about 1.6 W idle. That review was of the unmanaged version, but
+the managed one is built on the same Realtek chips. In 2023 ServeTheHome
+paid about $95 for the unmanaged one, and the managed one cost about the
+same, around $85 on sale. Prices have come down a lot since then. The
+managed version supports 802.1Q VLANs, QoS (traffic priority), spanning
+tree (STP/RSTP, which stops network loops), IGMP snooping and link
+aggregation. It doesn't get firmware updates as regularly as an ASUS or
+GL.iNet router or a Quectel modem, but its settings and features are
+already good enough for a home network.
+
+A managed switch lets you split your network into VLANs, which are separate
+virtual networks on the same switch. For example, you can put the access
+point for your guest Wi-Fi on its own VLAN, so guests can't reach the rest
+of your network. You can do the same for smart TVs and other smart home
+devices, so if one of them is hacked, it can't reach your computers. Your
+router has to support VLANs too. OpenWrt-based firmware like X-WRT does.
+
+Cheap managed switches have weak security of their own, so set them up
+carefully:
+
+- Change the admin password right away. Some come with the login
+  admin/admin and never ask you to change it. One Sodola model got a
+  security advisory (CVE-2026-27751) for exactly that in 2026.
+- Only open the switch's settings page from your own network, never over
+  the internet. These switches usually use plain HTTP, so the password
+  isn't encrypted on the way.
 
 ## Cooling (optional)
 
