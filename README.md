@@ -380,10 +380,19 @@ you need more 2.5 Gb ports.
 
 I recommend 2.5 Gb Ethernet for everything wired. Many PC motherboards
 from about 2020 on already have a 2.5 Gb port. The MSI MAG B550 Tomahawk,
-for example, has one with a Realtek RTL8125B network chip. Your 5G
-internet is slower than 1 Gb anyway, so 2.5 Gb won't make the internet
-faster, but it does speed up transfers inside your home, like between PCs
-or to a network drive.
+for example, has one with a Realtek RTL8125B network chip. Most AM5
+boards, and Intel boards for 12th-gen and newer CPUs, have one too. Many
+budget boards still only have 1 Gb, though, like MSI's PRO A620M-E and
+most H610 boards, so check the specs before you buy. Your 5G internet is
+slower than 1 Gb anyway, so 2.5 Gb won't make the internet faster, but it
+does speed up transfers inside your home, like between PCs or to a network
+drive.
+
+Many newer motherboards use Realtek network chips, and in my experience
+their Windows drivers are less trouble. On my ASRock X570 Taichi (AM4),
+which has an Intel I211AT network chip, I had strange problems with
+Intel's network drivers in Windows. Installing newer Realtek drivers on
+boards with Realtek chips was much easier and never crashed the computer.
 
 **Get a managed switch, and wait for a sale.** On AliExpress, unmanaged
 2.5 Gb switches with the same ports are only about $5-10 cheaper than
