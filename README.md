@@ -895,9 +895,9 @@ through the outage on the UPS.
 
 Quectel makes Windows software for its modems. You can use it to update
 the modem's firmware, and it's also a way out if something goes badly
-wrong, for example if the router can't talk to the modem anymore. This is
-one more advantage of a USB enclosure. You just unplug it from the router
-and plug it into a Windows PC. The software includes:
+wrong, for example if the router can't talk to the modem anymore. Because
+the modem is in a USB enclosure, you can unplug it from the router and plug
+it into a Windows PC. The software includes:
 
 - **Quectel's Windows USB driver**, so Windows recognizes the modem
 - **QNavigator**, which sends AT commands and shows the modem's status and
@@ -915,7 +915,7 @@ AT command `AT+QGMR` shows, and check that what they send is for your exact
 model. Firmware for the RM520N-GLAA has a name that starts with
 `RM520NGLAA`. Some people have posted copies of Quectel's firmware on
 GitHub, but those are unofficial, so you can't be sure the files are
-genuine and unchanged. Get it from Quectel.
+genuine and unchanged. It's safer to get the firmware from Quectel.
 
 I've flashed new firmware to my Quectel modems myself, using QFlash from
 Quectel's Download Zone. It's worth checking for a newer version now and
