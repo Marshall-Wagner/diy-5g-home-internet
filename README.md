@@ -398,7 +398,9 @@ OpenWrt.
 **If you're new to 5G modems, start with a GL.iNet router and GL.iNet's
 own firmware.** Its 5G modem tools are right there in the web interface:
 sending AT commands, switching the usbnet mode, and checking the signal
-(see [QMI or ECM mode](#qmi-or-ecm-mode)). X-WRT, which I use now, doesn't
+(see [QMI or ECM mode](#qmi-or-ecm-mode), which also explains how to check
+that a GL.iNet model works with a DIY modem before you buy it). X-WRT,
+which I use now, doesn't
 include an easy way to send AT commands to the modem or change its usbnet
 mode.
 
@@ -416,6 +418,9 @@ mode.
   experience, new builds show up on GitHub about 2-4 days before the
   website, but the website is better organized: it lists each router with
   the download for it, while a GitHub release is one long list of files.
+  The website says X-WRT works with 5G modems. Whether a particular router
+  can run one is a hardware question: on a router like a GL.iNet, check the
+  USB port and power first (see [QMI or ECM mode](#qmi-or-ecm-mode)).
 - **GL.iNet** routers run GL.iNet's own OpenWrt-based firmware and are easy
   for beginners; I used one to test my antenna outside. After a while,
   though, I had strange NAT problems with it: my WireGuard VPN stopped
@@ -478,6 +483,27 @@ its own interface on top of OpenWrt, and its web interface lets you:
 - check the 5G or 4G LTE signal
 - type AT commands to the modem, for the commands above or for band
   locking (see [T-Mobile's 5G bands](#t-mobiles-5g-bands))
+
+**Check the model before you buy.** Only some GL.iNet routers have the
+hardware for a DIY 5G modem like this one: the router needs a USB 3 Type-A
+port that can run the modem. Some models have no USB port or only USB 2.0.
+GL.iNet lists the routers it has validated with the RM520N-GL on its
+[GL-M2 page](https://docs.gl-inet.com/router/en/4/user_guide/gl-m2/):
+
+- **Wi-Fi 6:** GL-MT3000 (Beryl AX) and GL-MT6000 (Flint 2), both with
+  MediaTek processors; GL-AXT1800 (Slate AX) and GL-AX1800 (Flint)
+- **Wi-Fi 7** (the "BE" in the name comes from 802.11be, the Wi-Fi 7
+  standard): GL-MT3600BE (Beryl 7), GL-BE3600 (Slate 7), GL-BE10000
+  (Slate 7 Pro), GL-BE9300 (Flint 3) and GL-BE6500 (Flint 3e)
+- **No Wi-Fi** (wired only): GL-MT2500 (Brume 2) and GL-MT5000 (Brume 3).
+  These need a separate access point for Wi-Fi (see [Wi-Fi](#wi-fi)).
+
+The GL-M2 is GL.iNet's own M.2-to-USB board for this modem, and it has its
+own DC power supply. A USB-powered enclosure like the Waveshare gets all
+its power from the router's USB port instead, so a router on this list is
+the right start, but not a guarantee. For any other model, search the
+[GL.iNet forum](https://forum.gl-inet.com/) for that model together with
+"RM520N" to see whether others have it working.
 
 **Which one to use:**
 
