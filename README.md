@@ -9,7 +9,7 @@ This is written for people who are comfortable following commands step by
 step but are new to 5G modems and OpenWrt. It reflects my own setup in the US
 as of November 2026. Prices, plans and carrier policies change, so check them
 before you buy. Where I say what I paid, that's from when I bought the
-part, in some cases a few years ago; prices marked November 2026 were
+part, in some cases a few years ago. Prices marked November 2026 were
 checked then.
 
 ## Contents
@@ -152,7 +152,7 @@ signal (above 10 GHz), and rain barely affects them.
 |---|---|---|
 | 5G modem | Quectel RM520N-GLAA | An M.2 card. Get the **GLAA**, not the GLAP (see below). |
 | USB enclosure | Waveshare 5G DONGLE Module (also listed as "USB TO M.2 B KEY") | Turns the M.2 modem into a USB device. Comes with a heatsink, thermal pad, antenna cables, a USB extension cable and basic indoor antennas. See the warning below. |
-| Antenna | Quectel YEMX425J1A, a 4x4 omnidirectional outdoor antenna | Try the included indoor antennas first; buy one of these only if you need it. |
+| Antenna | Quectel YEMX425J1A, a 4x4 omnidirectional outdoor antenna | Try the included indoor antennas first, and only buy one of these if you need it. |
 | Router | X-WRT (OpenWrt-based) on a DIY PC | Mine is a Ryzen 5 5600X PC with Intel X520 and X540 network cards, running X-WRT as a virtual machine in Proxmox, with the modem passed through over USB. That is far more than you need, and any PC that can run OpenWrt works. |
 | Wi-Fi | An old consumer router as an access point | A PC router usually has no Wi-Fi. See [Wi-Fi](#wi-fi). |
 | SIM and plan | T-Mobile business internet | Needed to use your own equipment. A phone plan's SIM won't do (see [Choosing a carrier](#choosing-a-carrier)). See [T-Mobile business internet](#t-mobile-business-internet). |
@@ -172,7 +172,7 @@ mmWave, the very high-frequency 5G some carriers use in parts of cities.
 When I bought mine, it was much cheaper on AliExpress or Alibaba (about
 $110-160) than on Amazon ($220-240). Prices have gone up since. In
 November 2026, most AliExpress listings for the RM520N-GL were about
-$185-300. Be careful with listings far below that; they may be fake, used
+$185-300. Be careful with listings far below that, because they may be fake, used
 or refurbished.
 
 I chose this modem, which uses Qualcomm's Snapdragon X62 chip, for its 5G
@@ -192,7 +192,7 @@ RedCap means "reduced capability": it is a cut-down 5G made for cheap,
 low-power devices like smartwatches and sensors. It uses a much narrower
 slice of the band, can't combine bands, has fewer antennas, and tops out at
 around 220 Mbps download. It is often advertised with "low latency", but
-that is compared with 4G LTE; in theory its latency is about the same as a
+that is compared with 4G LTE. In theory its latency is about the same as a
 full 5G modem like the X62 or X65. For home internet you would give up
 speed and gain nothing.
 
@@ -307,7 +307,7 @@ own weatherproof cover for the connectors.
   Quectel one. Waveform rates it at up to 5 dBi. In November 2026 it was
   about $150-200, roughly two to four times what mine cost. Waveform does publish
   full spec sheets for its antennas, gain included, which makes them easier
-  to compare. Quectel's product page doesn't list the gain; you have to
+  to compare. Quectel's product page doesn't list the gain, so you have to
   find it in the datasheet PDF.
 - **If you really can't get a signal:** get a directional antenna. I'd
   recommend Waveform's
@@ -427,11 +427,11 @@ Windows computer and use Quectel's own software (see
   can run one is a hardware question. On a router like a GL.iNet, check the
   USB port and power first (see [QMI or ECM mode](#qmi-or-ecm-mode)).
 - **GL.iNet** routers run GL.iNet's own OpenWrt-based firmware and are easy
-  for beginners; I used one to test my antenna outside. After a while,
+  for beginners. I used one to test my antenna outside. After a while,
   though, I had strange NAT problems with it. My WireGuard VPN stopped
   working from my phone on its cellular network, while it still worked fine
   from public Wi-Fi. The web servers I hosted through it kept working the
-  whole time; only the VPN was affected. Switching from WireGuard to
+  whole time. Only the VPN was affected. Switching from WireGuard to
   OpenVPN didn't fix it either. The problem went away when I replaced the
   GL.iNet router with a PC running X-WRT. I still use the GL.iNet as a Wi-Fi
   access point behind the new router, so it didn't go to waste and I didn't
@@ -470,7 +470,7 @@ Windows computer and use Quectel's own software (see
 ## QMI or ECM mode
 
 Quectel modems can talk to the router over USB in several ways. You choose
-one with an AT command; the setting is saved in the modem.
+one with an AT command, and the setting is saved in the modem.
 
 | `AT+QCFG="usbnet",<mode>` | Mode | Who manages the connection | My experience |
 |---|---|---|---|
@@ -500,7 +500,7 @@ GL.iNet lists the routers it has validated with the RM520N-GL on its
 [GL-M2 page](https://docs.gl-inet.com/router/en/4/user_guide/gl-m2/):
 
 - **Wi-Fi 6:** GL-MT3000 (Beryl AX) and GL-MT6000 (Flint 2), both with
-  MediaTek processors; GL-AXT1800 (Slate AX) and GL-AX1800 (Flint)
+  MediaTek processors, plus the GL-AXT1800 (Slate AX) and GL-AX1800 (Flint)
 - **Wi-Fi 7** (the "BE" in the name comes from 802.11be, the Wi-Fi 7
   standard): GL-MT3600BE (Beryl 7), GL-BE3600 (Slate 7), GL-BE10000
   (Slate 7 Pro), GL-BE9300 (Flint 3) and GL-BE6500 (Flint 3e)
@@ -578,7 +578,7 @@ My results:
 
 - **T-Mobile** gave me the fastest speeds for the lowest price, which is why
   the rest of this guide is about T-Mobile.
-- **AT&T** limits its 5G home internet to 100 Mbps or less; it says so in
+- **AT&T** limits its 5G home internet to 100 Mbps or less, and it says so in
   its own paperwork. I didn't try it, for that reason and because of the
   cutoffs described in [Before 5G](#before-5g). My phone is on AT&T's
   5G service, and it often struggles to reach 15 Mbps download even when
@@ -603,14 +603,14 @@ T-Mobile mainly uses three 5G bands:
 - **n41** (2.5 GHz) is the fast one, and gave me my best speeds.
 - **n25** (1900 MHz) is newer for T-Mobile 5G. In my area it covers a
   slightly smaller area than n41. Its speeds are about the same as n41 in
-  practice; the upload may be slightly better.
+  practice, though the upload may be slightly better.
 
 n41 and n25 are the fast bands, and T-Mobile's own 5G home internet
 gateway tries to connect to them automatically. n71 is mostly a long-range
 fallback for when you can't get n41 or n25 at all.
 
 When there's no 5G signal, the modem uses 4G LTE. All three big US
-carriers use LTE bands B2 and B66. AT&T and T-Mobile also use B12; Verizon
+carriers use LTE bands B2 and B66. AT&T and T-Mobile also use B12, and Verizon
 uses B13 instead. The modem can combine several LTE bands at once (carrier
 aggregation), which makes a big difference. One or two LTE bands gave me
 15-40 Mbps download, but several combined gave up to 120 Mbps (see
@@ -634,10 +634,10 @@ confirm with T-Mobile before you sign up.
 3. **Register your modem.** Call T-Mobile and ask them to change the device
    IMEI on your business internet account to your modem's IMEI. As far as I
    know, a home internet account can't do this. This only updates the
-   account; nothing on the modem changes.
+   account. Nothing on the modem changes.
 4. **Add the static IP** if you want one. It is a separate add-on that costs
    $3 a month. When you call, you first reach T-Mobile's general customer
-   service for 5G home internet; tell them you want to buy the static IP
+   service for 5G home internet. Tell them you want to buy the static IP
    add-on. Because it's a paid add-on, it goes through sales, which is
    closed on Saturday and Sunday, so call on a weekday.
 5. **Choose the nearest data center.** You'll then be forwarded to a level 2
@@ -648,7 +648,7 @@ confirm with T-Mobile before you sign up.
    adds latency, which matters most for gaming.
 6. **Keep the same APN.** The static IP worked with the APN I already used,
    so nothing changed on the router. The add-on also makes extra APN options
-   available, such as `b2b.static`. I don't know what it changes; it might
+   available, such as `b2b.static`. I don't know what it changes. It might
    come with slightly higher priority on the network, but I haven't been
    able to confirm that, so I use the standard APN.
 
@@ -675,7 +675,7 @@ one location, so yours may be different:
 Until spring 2026 I still got up to 340 Mbps on 5G SA. Over the following
 few months my download speed dropped to about a third, with nothing changed
 on my side, no notice from T-Mobile, and the same price. The upload speed
-stayed about the same. I don't know the cause yet; it looks like a change on
+stayed about the same. I don't know the cause yet, but it looks like a change on
 the network side, such as a busier tower or lower priority for home and
 business internet.
 
@@ -825,10 +825,10 @@ through the outage on the UPS.
   explains how to spot this in the log.
 - **"SIM in illegal state" in MBIM mode**: I never solved this in MBIM mode
   and switched to QMI. ModemManager was running on my router at the time, so
-  it may have been the cause; I haven't retested.
+  it may have been the cause, but I haven't retested.
 - **The VPN works from public Wi-Fi but not from your phone's cellular
   network**: I had this with a GL.iNet router. My web servers kept working,
-  so the router's port forwarding itself was fine; the problem depended on
+  so the router's port forwarding itself was fine. The problem depended on
   which network the phone connected from, and it went away when I replaced
   that router with a PC running X-WRT. If changing routers isn't an option,
   try lowering the MTU in the phone's WireGuard settings (for example to
